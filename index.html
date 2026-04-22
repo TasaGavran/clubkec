@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club Kec | Premium Night Experience</title>
+  <meta name="description" content="Club Kec Paraćin - premium noćni izlazak, rezervacije i vrhunska atmosfera.">
+  <meta name="theme-color" content="#7f3070">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kecPurple: "#7f3070",
+            kecBlue: "#6892d1",
+            kecInk: "#080a13"
+          },
+          fontFamily: {
+            sans: ["Manrope", "system-ui", "sans-serif"]
+          },
+          boxShadow: {
+            glow: "0 0 60px rgba(127, 48, 112, 0.35)"
+          },
+          backgroundImage: {
+            noise:
+              "radial-gradient(circle at 20% 20%, rgba(104, 146, 209, 0.2) 0%, transparent 50%), radial-gradient(circle at 80% 0%, rgba(127, 48, 112, 0.25) 0%, transparent 46%), linear-gradient(180deg, #05060d 0%, #0b1020 46%, #05070f 100%)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #05060d; }
+
+    .grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.08;
+      background-image:
+        radial-gradient(circle at 25% 35%, rgba(255, 255, 255, 0.18) 0, transparent 22%),
+        radial-gradient(circle at 75% 65%, rgba(255, 255, 255, 0.15) 0, transparent 18%);
+      mix-blend-mode: soft-light;
+    }
+
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    #video-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.08);
+      filter: contrast(1.1) saturate(1.14);
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 40%, transparent 0%, rgba(4, 6, 12, 0.2) 48%, rgba(2, 4, 8, 0.85) 100%),
+        linear-gradient(135deg, rgba(127, 48, 112, 0.32), rgba(104, 146, 209, 0.18));
+    }
+
+    .shine-text {
+      background: linear-gradient(95deg, #ffffff 20%, #d8d7ff 35%, #8eb0ff 55%, #d38acd 77%, #ffffff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      position: relative;
+      display: inline-block;
+      padding: 0.04em 0.08em;
+      isolation: isolate;
+    }
+
+    .shine-text::before {
+      content: "";
+      position: absolute;
+      inset: -0.06em -0.1em;
+      background: transparent;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52);
+      border-radius: 0.3em;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      position: relative;
+      display: inline-block;
+      padding: 0.03em 0.06em;
+      isolation: isolate;
+      background: linear-gradient(95deg, #f4e7ff 12%, #e8b9ff 38%, #cf7fc9 62%, #a64c95 88%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      position: absolute;
+      inset: -0.05em -0.08em;
+      background: transparent;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.46);
+      border-radius: 0.22em;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .float-layer { will-change: transform; }
+  </style>
+</head>
+<body class="font-sans text-white grain bg-noise">
+  <div class="bg-stage" aria-hidden="true">
+    <canvas id="video-canvas"></canvas>
+    <div class="vignette"></div>
+  </div>
+
+  <header class="fixed inset-x-0 top-0 z-50">
+    <nav class="mx-auto mt-4 flex w-[92%] max-w-7xl items-center justify-between rounded-full border border-white/20 bg-black/25 px-3.5 py-2 backdrop-blur-xl md:mt-5 md:px-6 md:py-2">
+      <a href="#pocetna" class="flex items-center gap-3">
+        <img src="./media/logo.jpg" alt="Club Kec logo" class="h-9 w-9 rounded-full border border-white/35 object-cover shadow-glow md:h-10 md:w-10">
+        <span class="text-[13px] font-bold uppercase tracking-[0.2em] text-white/95 md:text-sm md:tracking-[0.24em]">Club Kec</span>
+      </a>
+      <div class="hidden items-center gap-7 text-xs uppercase tracking-[0.2em] text-white/80 md:flex">
+        <a href="#o-nama" class="transition hover:text-kecBlue">Atmosfera</a>
+        <a href="#galerija" class="transition hover:text-kecBlue">Galerija</a>
+        <a href="#kontakt" class="transition hover:text-kecBlue">Kontakt</a>
+      </div>
+      <a href="https://www.instagram.com/club_kec/" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/35 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition hover:border-kecBlue hover:text-kecBlue md:px-4 md:py-2 md:text-xs md:tracking-[0.17em]">
+        Instagram
+      </a>
+    </nav>
+  </header>
+
+  <main class="relative z-10">
+    <section id="pocetna" class="flex min-h-screen items-center">
+      <div class="mx-auto w-[92%] max-w-6xl pt-22 md:pt-0">
+        <div class="float-layer max-w-4xl" data-speed="-0.12">
+          <p class="hero-kicker mb-4 text-[11px] font-bold uppercase tracking-[0.28em] md:mb-5 md:text-sm md:tracking-[0.35em]">
+            Paraćin · Branka Krsmanovića 48
+          </p>
+          <h1 class="shine-text text-[2.2rem] font-extrabold leading-[0.97] md:text-7xl md:leading-[0.95]">
+            Premium noćni izlazak sa energijom koja traje do jutra.
+          </h1>
+          <p class="mt-5 max-w-xl text-sm text-white/80 md:mt-6 md:max-w-2xl md:text-lg">
+            Dobrodošli u Club Kec - spoj modernog zvuka, pažljivo dizajniranog prostora i nezaboravnog provoda.
+          </p>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3 md:mt-10 md:gap-4">
+          <a href="#kontakt" class="rounded-full bg-kecPurple px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] transition hover:bg-kecBlue md:px-8 md:py-3 md:text-xs md:tracking-[0.2em]">
+            Rezervacije
+          </a>
+          <a href="tel:+381035570371" class="rounded-full border border-white/45 px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/95 transition hover:border-kecBlue hover:text-kecBlue md:px-8 md:py-3 md:text-xs md:tracking-[0.2em]">
+            +381 035 570371
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="o-nama" class="relative z-10 mx-auto w-[92%] max-w-7xl py-16 md:py-32">
+      <div class="grid gap-7 md:grid-cols-12 md:items-center md:gap-10">
+        <div class="md:col-span-5">
+          <p class="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-kecBlue">Atmosfera koja se pamti</p>
+          <h2 class="text-2xl font-extrabold leading-tight md:text-5xl">Mesto gde muzika, svetlo i ljudi dišu u istom ritmu.</h2>
+          <p class="mt-4 text-sm text-white/75 md:mt-6 md:text-base">
+            Svaka noć u Club Kec-u je pažljivo režirana: od ulaska i svetlosnih prelaza, do vrhunskog zvuka i tematskih večeri koje podižu standard izlaska u Paraćinu.
+          </p>
+        </div>
+        <div class="md:col-span-7">
+          <div class="relative overflow-hidden rounded-3xl border border-white/15 bg-white/5 p-3 shadow-glow">
+            <img src="./media/image1.jpg" alt="Atmosfera u Club Kec" class="reveal-img h-[320px] w-full rounded-2xl object-cover md:h-[460px]">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-kecPurple/20 via-transparent to-kecBlue/20"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galerija" class="relative z-10 mx-auto w-[92%] max-w-7xl pb-16 md:pb-32">
+      <div class="mb-8 flex items-end justify-between gap-4 md:mb-12">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.25em] text-kecBlue">Galerija</p>
+          <h3 class="mt-2 text-2xl font-extrabold md:text-5xl">Detalji koji čine razliku.</h3>
+        </div>
+        <a href="https://www.instagram.com/club_kec/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold uppercase tracking-[0.18em] text-white/80 transition hover:text-kecBlue">
+          @club_kec
+        </a>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        <article class="group relative overflow-hidden rounded-3xl border border-white/15 bg-black/20 p-2">
+          <img src="./media/image2.jpg" alt="Club Kec enterijer" class="reveal-img h-64 w-full rounded-2xl object-cover transition duration-700 group-hover:scale-105 md:h-[430px]">
+          <div class="absolute inset-x-4 bottom-4 rounded-2xl border border-white/20 bg-black/35 p-4 backdrop-blur">
+            <p class="text-sm font-semibold">Dinamičan ambijent i premium energija</p>
+          </div>
+        </article>
+        <article class="group relative overflow-hidden rounded-3xl border border-white/15 bg-black/20 p-2">
+          <img src="./media/image1.jpg" alt="Club Kec noćni provod" class="reveal-img h-64 w-full rounded-2xl object-cover transition duration-700 group-hover:scale-105 md:h-[430px]">
+          <div class="absolute inset-x-4 bottom-4 rounded-2xl border border-white/20 bg-black/35 p-4 backdrop-blur">
+            <p class="text-sm font-semibold">Večeri koje ostavljaju utisak</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="kontakt" class="relative z-10 border-y border-white/10 bg-black/30 py-14 md:py-20">
+      <div class="mx-auto grid w-[92%] max-w-7xl gap-8 md:grid-cols-2">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.25em] text-kecBlue">Kontakt i lokacija</p>
+          <h4 class="mt-2 text-2xl font-extrabold md:text-5xl">Vidimo se u centru noćnog života.</h4>
+          <div class="mt-6 space-y-2 text-sm text-white/85 md:mt-8 md:space-y-3 md:text-base">
+            <p><span class="font-semibold text-white">Adresa:</span> Paraćin, Branka Krsmanovića 48</p>
+            <p><span class="font-semibold text-white">Telefon:</span> <a href="tel:+381035570371" class="hover:text-kecBlue">+381 035 570371</a></p>
+            <p><span class="font-semibold text-white">Instagram:</span> <a href="https://www.instagram.com/club_kec/" target="_blank" rel="noopener noreferrer" class="hover:text-kecBlue">@club_kec</a></p>
+          </div>
+          <a href="https://www.google.com/maps/place/Branka+Krsmanovica+48,+Para%C4%87in+35250/@43.8623975,21.4069694,21z/data=!4m17!1m10!4m9!1m4!2m2!1d21.2631552!2d43.9713792!4e1!1m3!2m2!1d21.4070884!2d43.8623824!3m5!1s0x4756be04b5c1ae13:0xa93c7c52dde09720!8m2!3d43.8623721!4d21.4072326!16s%2Fg%2F11j8wk8dyy?entry=ttu&g_ep=EgoyMDI2MDQxOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex rounded-full border border-white/40 px-5 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] transition hover:border-kecBlue hover:text-kecBlue md:mt-8 md:px-6 md:py-3 md:text-xs md:tracking-[0.2em]">
+            Otvori mapu
+          </a>
+        </div>
+        <div class="overflow-hidden rounded-3xl border border-white/15 shadow-glow">
+          <iframe
+            title="Club Kec lokacija"
+            src="https://www.google.com/maps?q=Branka+Krsmanovi%C4%87a+48,+Para%C4%87in&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="h-[300px] w-full md:h-full">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 py-6 text-center text-[10px] uppercase tracking-[0.14em] text-white/55 md:py-8 md:text-xs md:tracking-[0.18em]">
+    Club Kec · Paraćin · Premium iskustvo noćnog života
+  </footer>
+
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script>
+    const canvas = document.getElementById("video-canvas");
+    const ctx = canvas.getContext("2d", { alpha: false });
+    const totalFrames = 192;
+    let currentFrame = 0;
+    let loadedCount = 0;
+    const frames = new Array(totalFrames);
+    const pendingLoads = new Set();
+    let targetFrame = 0;
+    let frameTweenRaf = null;
+    const scrollToFramePower = 1.08;
+    const startScale = 1.1;
+    const endScale = 1.62;
+
+    function sizeCanvas() {
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(window.innerWidth * ratio);
+      canvas.height = Math.floor(window.innerHeight * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const currentImage = frames[currentFrame];
+      if (currentImage) {
+        drawSource(currentImage);
+      }
+    }
+
+    function drawSource(source) {
+      const sourceWidth = source?.naturalWidth || source?.videoWidth || source?.width || 0;
+      const sourceHeight = source?.naturalHeight || source?.videoHeight || source?.height || 0;
+      if (!source || !sourceWidth || !sourceHeight) return;
+
+      const canvasRatio = window.innerWidth / window.innerHeight;
+      const videoRatio = sourceWidth / sourceHeight;
+      let drawWidth = window.innerWidth;
+      let drawHeight = window.innerHeight;
+      let dx = 0;
+      let dy = 0;
+
+      if (videoRatio > canvasRatio) {
+        drawWidth = window.innerHeight * videoRatio;
+        dx = (window.innerWidth - drawWidth) / 2;
+      } else {
+        drawHeight = window.innerWidth / videoRatio;
+        dy = (window.innerHeight - drawHeight) / 2;
+      }
+
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.drawImage(source, dx, dy, drawWidth, drawHeight);
+    }
+
+    function clampFrame(value) {
+      return Math.max(0, Math.min(totalFrames - 1, value));
+    }
+
+    function framePath(index) {
+      return `./frameovi/frame_${String(index).padStart(6, "0")}.jpg`;
+    }
+
+    function loadFrame(index) {
+      const safeIndex = clampFrame(index);
+      if (frames[safeIndex] || pendingLoads.has(safeIndex)) return;
+      pendingLoads.add(safeIndex);
+
+      const img = new Image();
+      img.decoding = "async";
+      img.loading = "eager";
+      img.src = framePath(safeIndex);
+      img.onload = () => {
+        frames[safeIndex] = img;
+        loadedCount += 1;
+        pendingLoads.delete(safeIndex);
+        if (safeIndex === currentFrame) {
+          drawSource(img);
+        }
+      };
+      img.onerror = () => {
+        pendingLoads.delete(safeIndex);
+      };
+    }
+
+    function preloadWindow(center) {
+      const start = clampFrame(center - 6);
+      const end = clampFrame(center + 18);
+      for (let i = start; i <= end; i += 1) {
+        loadFrame(i);
+      }
+    }
+
+    function renderFrameByIndex(frameIndex) {
+      const safeIndex = clampFrame(frameIndex);
+      currentFrame = safeIndex;
+      const image = frames[safeIndex];
+      if (image) {
+        drawSource(image);
+      } else {
+        loadFrame(safeIndex);
+      }
+      preloadWindow(safeIndex);
+      const progress = safeIndex / (totalFrames - 1);
+      const eased = 1 - Math.pow(1 - progress, 1.5);
+      const scale = startScale + (endScale - startScale) * eased;
+      canvas.style.transform = `scale(${scale})`;
+    }
+
+    function updateFromScrollPosition() {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      const tunedProgress = Math.pow(progress, scrollToFramePower);
+      targetFrame = clampFrame(Math.round(tunedProgress * (totalFrames - 1)));
+      if (!frameTweenRaf) {
+        frameTweenRaf = requestAnimationFrame(stepTowardTargetFrame);
+      }
+    }
+
+    function stepTowardTargetFrame() {
+      if (currentFrame === targetFrame) {
+        frameTweenRaf = null;
+        return;
+      }
+
+      const direction = targetFrame > currentFrame ? 1 : -1;
+      renderFrameByIndex(currentFrame + direction);
+      frameTweenRaf = requestAnimationFrame(stepTowardTargetFrame);
+    }
+
+    window.addEventListener("load", () => {
+      sizeCanvas();
+      gsap.registerPlugin(ScrollTrigger);
+      renderFrameByIndex(0);
+      updateFromScrollPosition();
+      window.addEventListener("scroll", updateFromScrollPosition, { passive: true });
+      ScrollTrigger.refresh();
+    });
+    window.addEventListener("resize", () => {
+      sizeCanvas();
+      renderFrameByIndex(currentFrame);
+    });
+
+    document.querySelectorAll(".float-layer").forEach(layer => {
+      const speed = Number(layer.dataset.speed || -0.1);
+      gsap.to(layer, {
+        y: () => window.innerHeight * speed,
+        ease: "none",
+        scrollTrigger: {
+          trigger: layer,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true
+        }
+      });
+    });
+
+    gsap.utils.toArray(".reveal-img").forEach((img, i) => {
+      gsap.fromTo(img,
+        { y: 80, opacity: 0, scale: 1.08 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 1.2,
+          delay: i * 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: img,
+            start: "top 84%"
+          }
+        }
+      );
+    });
+  </script>
+</body>
+</html>
